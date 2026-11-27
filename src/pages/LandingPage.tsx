@@ -12,6 +12,7 @@ import { BrandLogo } from '../components/BrandLogo';
 import { ExploreOutlineButton } from '../components/ExploreOutlineButton';
 import { GetStartedBannerButton } from '../components/GetStartedBannerButton';
 import { JobTitleBanner } from '../components/JobTitleBanner';
+import { SkilloraNeoCard } from '../components/SkilloraNeoCard';
 import { ThemeToggle } from '../components/ThemeToggle';
 import { useSkillora } from '../context/SkilloraContext';
 import { ROLE_CATALOG } from '../data/roleCatalog';
@@ -133,10 +134,10 @@ export function LandingPage() {
                 you with role-specific interview practice.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-5">
+              <div className="mt-8 flex flex-wrap items-center gap-6">
                 <GetStartedBannerButton
                   onClick={handlePrimaryCta}
-                  label={auth?.isAuthenticated ? 'OPEN WORKSPACE' : 'GET STARTED'}
+                  label="GET STARTED"
                 />
 
                 <ExploreOutlineButton
@@ -530,53 +531,54 @@ export function LandingPage() {
                 </ul>
               </div>
 
-              <div className="lg:col-span-6 rounded-xl border border-[#E4DDD0] dark:border-[#29241D] bg-[#FFFFFF] dark:bg-[#14120F] p-6 sm:p-8">
-                <h3 className="font-display text-xl font-bold text-[#171512] dark:text-[#F7F4ED]">
-                  Ready to benchmark your career profile?
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#5C5549] dark:text-[#B5AEA1]">
-                  Create a local demo account or step directly into the Skillora workspace to
-                  upload a resume, analyze a job description, and generate your roadmap.
-                </p>
+              <div className="lg:col-span-6">
+                <SkilloraNeoCard
+                  headerTitle="Skillora Readiness Studio"
+                  headerMeta="8 Roles · Local Demo"
+                >
+                  <h3 className="font-display text-xl font-bold text-[#171512] dark:text-[#F7F4ED]">
+                    Ready to benchmark your career profile?
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#5C5549] dark:text-[#B5AEA1]">
+                    Create a local demo account or step directly into the Skillora workspace to
+                    upload a resume, analyze a job description, and generate your roadmap.
+                  </p>
 
-                <div className="mt-6 grid grid-cols-3 gap-4 py-5 border-y border-[#E4DDD0] dark:border-[#29241D] font-mono tabular-nums">
-                  <div>
-                    <p className="text-2xl font-bold text-[#8C5E00] dark:text-[#F5B82E]">8</p>
-                    <p className="font-sans text-xs text-[#787062] dark:text-[#8C8578] mt-1">
-                      Target Roles
-                    </p>
+                  <div className="mt-6 grid grid-cols-3 gap-4 py-5 border-y border-[#E4DDD0] dark:border-[#29241D] font-mono tabular-nums">
+                    <div>
+                      <p className="text-2xl font-bold text-[#8C5E00] dark:text-[#F5B82E]">8</p>
+                      <p className="font-sans text-xs text-[#787062] dark:text-[#8C8578] mt-1">
+                        Target Roles
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-[#8C5E00] dark:text-[#F5B82E]">40</p>
+                      <p className="font-sans text-xs text-[#787062] dark:text-[#8C8578] mt-1">
+                        Practice Prompts
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-2xl font-bold text-[#8C5E00] dark:text-[#F5B82E]">3</p>
+                      <p className="font-sans text-xs text-[#787062] dark:text-[#8C8578] mt-1">
+                        Readiness Pillars
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-2xl font-bold text-[#8C5E00] dark:text-[#F5B82E]">40</p>
-                    <p className="font-sans text-xs text-[#787062] dark:text-[#8C8578] mt-1">
-                      Practice Prompts
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-2xl font-bold text-[#8C5E00] dark:text-[#F5B82E]">3</p>
-                    <p className="font-sans text-xs text-[#787062] dark:text-[#8C8578] mt-1">
-                      Readiness Pillars
-                    </p>
-                  </div>
-                </div>
 
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <button
-                    type="button"
-                    onClick={handlePrimaryCta}
-                    className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-[#F5B82E] hover:bg-[#E5A71D] text-[#0C0B09] text-sm font-semibold transition-colors cursor-pointer"
-                  >
-                    <span>{auth?.isAuthenticated ? 'Open Dashboard' : 'Create Free Account'}</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleSignInCta}
-                    className="inline-flex items-center justify-center h-11 px-5 rounded-lg border border-[#E4DDD0] dark:border-[#29241D] hover:border-[#D99B0E] dark:hover:border-[#F5B82E]/60 text-sm font-semibold transition-colors cursor-pointer"
-                  >
-                    <span>Sign In</span>
-                  </button>
-                </div>
+                  <div className="mt-6 flex flex-wrap items-center gap-4">
+                    <GetStartedBannerButton
+                      onClick={handlePrimaryCta}
+                      label="GET STARTED"
+                    />
+                    <button
+                      type="button"
+                      onClick={handleSignInCta}
+                      className="skillora-neo-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#D99B0E] dark:focus-visible:ring-[#F5B82E]"
+                    >
+                      Sign In
+                    </button>
+                  </div>
+                </SkilloraNeoCard>
               </div>
             </div>
           </div>
